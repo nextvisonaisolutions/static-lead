@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next Vision AI</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="top">
+  <img id="logo" alt="logo">
+  <h1 id="orgName"></h1>
+  <nav class="top-nav" aria-label="Organization navigation">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html?org=academy" data-org="academy">AI Academy</a>
+    <a href="dashboard.html?org=solution" data-org="solution">AI Solution</a>
+    <button id="logoutBtn" type="button" class="danger">Logout</button>
+  </nav>
+</header>
+<script>
+  (() => {
+    const org = new URLSearchParams(location.search).get('org');
+    if (org) {
+      const active = document.querySelector(`.top-nav a[data-org="${org}"]`);
+      if (active) active.hidden = true;
+    }
+  })();
+</script>
+<main class="wrap">
+  <nav id="tabs" class="tabs"></nav>
+  <div class="bar">
+    <input id="search" type="search" placeholder="Search…">
+    <button id="addBtn" class="primary">Add record</button>
+  </div>
+  <div class="bar tools" hidden>
+    <button id="exportBtn">Export JSON</button>
+    <button id="importBtn">Import JSON</button>
+    <button id="linkBtn">Link JSON file</button>
+    <span id="linkState" class="hint">Saved in this browser.</span>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+  <div class="tablebox"><table id="table"></table></div>
+  <p id="empty" class="empty" hidden></p>
+</main>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <div id="fields"></div>
+    <p id="err" class="err"></p>
+    <div class="actions">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="submit" class="primary">Save changes</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast"></div>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body></html>
