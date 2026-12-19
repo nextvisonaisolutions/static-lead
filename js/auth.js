@@ -1,6 +1,6 @@
 (() => {
   const VALID_USER = 'nextvisonaiandsolution';
-  const VALID_PASS = '';
+  const VALID_PASS = 'Sourav123Ayan456@';
   const DB_NAME = 'nv_auth_db';
   const STORE_NAME = 'session';
   const SESSION_KEY = 'auth';
