@@ -11,16 +11,22 @@ const SECTIONS = {
   institutions: { title: "College / School", fields: [
     { key: "ref_no",   label: "Ref. No",  type: "text" },
     { key: "name",     label: "Name",     type: "text" },
+    { key: "phone",    label: "Phone",    type: "tel" },
+    { key: "email",    label: "Email",    type: "email" },
     { key: "category", label: "Category", type: "select", options: ["School", "College"] },
     { key: "result",   label: "Result",   type: "select", options: ["Pending", "Approved", "Rejected", "Completed"], default: "Pending" }
   ]},
   individuals: { title: "Individual Person", fields: [
     { key: "name",     label: "Name",     type: "text" },
+    { key: "phone",    label: "Phone",    type: "tel" },
+    { key: "email",    label: "Email",    type: "email" },
     { key: "category", label: "Category", type: "select", options: ["Individual Person", "Student"] },
     { key: "answer",   label: "Answer",   type: "textarea" }
   ]},
   advertising: { title: "Advertising", fields: [
     { key: "name",     label: "Name",     type: "text" },
+    { key: "phone",    label: "Phone",    type: "tel" },
+    { key: "email",    label: "Email",    type: "email" },
     { key: "category", label: "Category", type: "text" },
     { key: "answer",   label: "Answer",   type: "textarea" }
   ]}
@@ -122,7 +128,7 @@ function openForm(row){
     let input;
     if (f.type === "select") input = `<select name="${f.key}">${f.options.map(o => `<option ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
     else if (f.type === "textarea") input = `<textarea name="${f.key}">${esc(val)}</textarea>`;
-    else input = `<input name="${f.key}" value="${esc(val)}" ${f.key === "name" || f.key === "ref_no" ? "required" : ""}>`;
+    else input = `<input type="${f.type === "tel" || f.type === "email" ? f.type : "text"}" name="${f.key}" value="${esc(val)}" ${f.key === "name" || f.key === "ref_no" ? "required" : ""}>`;
     return `<label>${esc(f.label)}${input}</label>`;
   }).join("");
   $("#dlg").showModal();
